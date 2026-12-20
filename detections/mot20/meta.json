@@ -1,0 +1,102 @@
+{
+  "weights": "yolox_x_MOT20_ablation.pt",
+  "weights_sha256": "c8a49d9a58ab6dbc59e2f5daebb552513f6f5474acd9f62b47b4ef738e4900a3",
+  "detector": "YOLOX-X (SparseTrack MOT20 ablation)",
+  "trained_on": "CrowdHuman + MOT20 train first half",
+  "protocol_note": "Training data include the first half of MOT20 train; this export covers only the second half (half-val) by default, so evaluation on training frames is impossible.",
+  "frame_policy": "halfval",
+  "split": "train (4 sequences, half-val range)",
+  "input_size": [
+    800,
+    1440
+  ],
+  "num_classes": 1,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "settings": {
+    "main": {
+      "conf_thre": 0.1,
+      "nms_thre": 0.7
+    },
+    "loose": {
+      "conf_thre": 0.01,
+      "nms_thre": 0.95
+    }
+  },
+  "per_seq": {
+    "MOT20-01": {
+      "length": 214,
+      "n_main": 11277,
+      "n_loose": 24491,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.5361624956130981,
+      "max_pairwise_iou": 0.9499970078468323,
+      "frames_with_dup": 214,
+      "seconds": 73.0,
+      "fps": 2.93,
+      "frame_range": [
+        216,
+        429
+      ],
+      "peak_loose_per_frame": 146
+    },
+    "MOT20-02": {
+      "length": 1390,
+      "n_main": 91848,
+      "n_loose": 204909,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.5107778906822205,
+      "max_pairwise_iou": 0.9500002264976501,
+      "frames_with_dup": 1390,
+      "seconds": 476.9,
+      "fps": 2.91,
+      "frame_range": [
+        1393,
+        2782
+      ],
+      "peak_loose_per_frame": 236
+    },
+    "MOT20-03": {
+      "length": 1202,
+      "n_main": 197066,
+      "n_loose": 390277,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.550392210483551,
+      "max_pairwise_iou": 0.9500012993812561,
+      "frames_with_dup": 1202,
+      "seconds": 395.8,
+      "fps": 3.04,
+      "frame_range": [
+        1204,
+        2405
+      ],
+      "peak_loose_per_frame": 504
+    },
+    "MOT20-05": {
+      "length": 1657,
+      "n_main": 329727,
+      "n_loose": 666588,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.4964972138404846,
+      "max_pairwise_iou": 0.9500022530555725,
+      "frames_with_dup": 1657,
+      "seconds": 572.6,
+      "fps": 2.89,
+      "frame_range": [
+        1659,
+        3315
+      ],
+      "peak_loose_per_frame": 538
+    }
+  }
+}

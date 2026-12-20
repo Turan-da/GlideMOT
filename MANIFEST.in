@@ -1,0 +1,2 @@
+include requirements.txt
+recursive-include THIRD_PARTY_LICENSES *.txt

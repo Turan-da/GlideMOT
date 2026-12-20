@@ -1,0 +1,9 @@
+# Tested with Python 3.10.18 on Windows
+numpy==1.26.4
+scipy==1.13.1
+PyYAML==6.0.3
+torch==2.5.1          # boxmot_bridge imports torch before boxmot
+opencv-python==4.10.0.84
+boxmot==16.0.8
+trackeval==1.0.0      # last release that allows numpy<2; same scores as the paper's TrackEval (checked on MOT17 half-val, Python 3.10)
+pytest                # tests/ only

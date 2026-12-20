@@ -1,0 +1,312 @@
+{
+  "weights": "yolox_x_dancetrack_ablation.pt",
+  "weights_sha256": "f76e036f872a57710d9aebdfad2730e1c0e78bc3805e0526fa4b04a9e3c1d13d",
+  "detector": "YOLOX-X (DanceTrack ablation)",
+  "trained_on": "DanceTrack train split (official exps/example/dancetrack/yolox_x.py)",
+  "protocol_note": "val is the official held-out split, unseen by the weights; the full val sequences can be evaluated directly, no half-val split needed.",
+  "split": "val (25 sequences)",
+  "input_size": [
+    800,
+    1440
+  ],
+  "num_classes": 1,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "settings": {
+    "main": {
+      "conf_thre": 0.1,
+      "nms_thre": 0.7
+    },
+    "loose": {
+      "conf_thre": 0.01,
+      "nms_thre": 0.95
+    }
+  },
+  "per_seq": {
+    "dancetrack0004": {
+      "length": 1203,
+      "n_main": 4619,
+      "n_loose": 6820,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.30321237444877625,
+      "max_pairwise_iou": 0.9499467611312866,
+      "frames_with_dup": 509,
+      "seconds": 411.9,
+      "fps": 2.92
+    },
+    "dancetrack0005": {
+      "length": 1203,
+      "n_main": 4744,
+      "n_loose": 5869,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.19310513138771057,
+      "max_pairwise_iou": 0.9499644041061401,
+      "frames_with_dup": 417,
+      "seconds": 407.0,
+      "fps": 2.96
+    },
+    "dancetrack0007": {
+      "length": 1203,
+      "n_main": 9380,
+      "n_loose": 11068,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.14402812719345093,
+      "max_pairwise_iou": 0.949988603591919,
+      "frames_with_dup": 708,
+      "seconds": 409.5,
+      "fps": 2.94
+    },
+    "dancetrack0010": {
+      "length": 1203,
+      "n_main": 6932,
+      "n_loose": 7958,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.13950029015541077,
+      "max_pairwise_iou": 0.9499372243881226,
+      "frames_with_dup": 411,
+      "seconds": 415.8,
+      "fps": 2.89
+    },
+    "dancetrack0014": {
+      "length": 1203,
+      "n_main": 13089,
+      "n_loose": 18350,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.274695485830307,
+      "max_pairwise_iou": 0.9499911665916443,
+      "frames_with_dup": 1073,
+      "seconds": 403.5,
+      "fps": 2.98
+    },
+    "dancetrack0018": {
+      "length": 503,
+      "n_main": 2561,
+      "n_loose": 3186,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.22229526937007904,
+      "max_pairwise_iou": 0.9499692916870117,
+      "frames_with_dup": 176,
+      "seconds": 169.2,
+      "fps": 2.97
+    },
+    "dancetrack0019": {
+      "length": 2402,
+      "n_main": 16455,
+      "n_loose": 21698,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.22474800050258636,
+      "max_pairwise_iou": 0.9499937891960144,
+      "frames_with_dup": 1354,
+      "seconds": 784.9,
+      "fps": 3.06
+    },
+    "dancetrack0025": {
+      "length": 803,
+      "n_main": 7474,
+      "n_loose": 12502,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.3909234404563904,
+      "max_pairwise_iou": 0.9499828815460205,
+      "frames_with_dup": 756,
+      "seconds": 261.5,
+      "fps": 3.07
+    },
+    "dancetrack0026": {
+      "length": 302,
+      "n_main": 4230,
+      "n_loose": 8036,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.41573867201805115,
+      "max_pairwise_iou": 0.9499622583389282,
+      "frames_with_dup": 282,
+      "seconds": 100.0,
+      "fps": 3.02
+    },
+    "dancetrack0030": {
+      "length": 1263,
+      "n_main": 7617,
+      "n_loose": 8361,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.11482410877943039,
+      "max_pairwise_iou": 0.9499975442886353,
+      "frames_with_dup": 346,
+      "seconds": 420.5,
+      "fps": 3.0
+    },
+    "dancetrack0034": {
+      "length": 923,
+      "n_main": 11082,
+      "n_loose": 18372,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.38734251260757446,
+      "max_pairwise_iou": 0.9499984979629517,
+      "frames_with_dup": 863,
+      "seconds": 307.4,
+      "fps": 3.0
+    },
+    "dancetrack0035": {
+      "length": 703,
+      "n_main": 5557,
+      "n_loose": 9215,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.40028271079063416,
+      "max_pairwise_iou": 0.949972927570343,
+      "frames_with_dup": 632,
+      "seconds": 238.7,
+      "fps": 2.95
+    },
+    "dancetrack0041": {
+      "length": 1003,
+      "n_main": 17363,
+      "n_loose": 38317,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.5935720205307007,
+      "max_pairwise_iou": 0.9499909281730652,
+      "frames_with_dup": 993,
+      "seconds": 330.0,
+      "fps": 3.04
+    },
+    "dancetrack0043": {
+      "length": 183,
+      "n_main": 1787,
+      "n_loose": 4061,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.5686957836151123,
+      "max_pairwise_iou": 0.9499930739402771,
+      "frames_with_dup": 182,
+      "seconds": 61.8,
+      "fps": 2.96
+    },
+    "dancetrack0047": {
+      "length": 1203,
+      "n_main": 10077,
+      "n_loose": 18892,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.4051961898803711,
+      "max_pairwise_iou": 0.9499847888946533,
+      "frames_with_dup": 1013,
+      "seconds": 392.1,
+      "fps": 3.07
+    },
+    "dancetrack0058": {
+      "length": 1601,
+      "n_main": 11054,
+      "n_loose": 12954,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.14667300879955292,
+      "max_pairwise_iou": 0.9499773383140564,
+      "frames_with_dup": 558,
+      "seconds": 562.0,
+      "fps": 2.85
+    },
+    "dancetrack0063": {
+      "length": 1000,
+      "n_main": 9100,
+      "n_loose": 22072,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.5846827030181885,
+      "max_pairwise_iou": 0.9499991536140442,
+      "frames_with_dup": 962,
+      "seconds": 351.0,
+      "fps": 2.85
+    },
+    "dancetrack0065": {
+      "length": 702,
+      "n_main": 3578,
+      "n_loose": 4467,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.2139841616153717,
+      "max_pairwise_iou": 0.9499636292457581,
+      "frames_with_dup": 276,
+      "seconds": 252.4,
+      "fps": 2.78
+    },
+    "dancetrack0073": {
+      "length": 703,
+      "n_main": 8009,
+      "n_loose": 15060,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.43011561036109924,
+      "max_pairwise_iou": 0.9499928951263428,
+      "frames_with_dup": 690,
+      "seconds": 255.4,
+      "fps": 2.75
+    },
+    "dancetrack0077": {
+      "length": 1203,
+      "n_main": 11047,
+      "n_loose": 15298,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.23712649941444397,
+      "max_pairwise_iou": 0.9499792456626892,
+      "frames_with_dup": 800,
+      "seconds": 425.6,
+      "fps": 2.83
+    },
+    "dancetrack0079": {
+      "length": 1202,
+      "n_main": 14326,
+      "n_loose": 17353,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.1964775174856186,
+      "max_pairwise_iou": 0.9499926567077637,
+      "frames_with_dup": 736,
+      "seconds": 429.8,
+      "fps": 2.8
+    },
+    "dancetrack0081": {
+      "length": 984,
+      "n_main": 18653,
+      "n_loose": 32924,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.44933807849884033,
+      "max_pairwise_iou": 0.9499909281730652,
+      "frames_with_dup": 974,
+      "seconds": 339.2,
+      "fps": 2.9
+    },
+    "dancetrack0090": {
+      "length": 1004,
+      "n_main": 13062,
+      "n_loose": 22596,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.3932431638240814,
+      "max_pairwise_iou": 0.9499993920326233,
+      "frames_with_dup": 987,
+      "seconds": 344.7,
+      "fps": 2.91
+    },
+    "dancetrack0094": {
+      "length": 603,
+      "n_main": 12424,
+      "n_loose": 23962,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.47296851873397827,
+      "max_pairwise_iou": 0.9499991536140442,
+      "frames_with_dup": 602,
+      "seconds": 210.4,
+      "fps": 2.87
+    },
+    "dancetrack0097": {
+      "length": 1203,
+      "n_main": 4710,
+      "n_loose": 5090,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.09859520196914673,
+      "max_pairwise_iou": 0.9499650001525879,
+      "frames_with_dup": 273,
+      "seconds": 422.4,
+      "fps": 2.85
+    }
+  }
+}

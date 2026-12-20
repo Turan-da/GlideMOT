@@ -1,0 +1,113 @@
+{
+  "weights": "yolox_x_MOT17_ablation.pt",
+  "weights_sha256": "26cb8d2808664e5068a4c812d53becbc948b47fd6eacf2b45db049ab40c48b1a",
+  "detector": "YOLOX-X (ByteTrack MOT17 ablation)",
+  "trained_on": "CrowdHuman + MOT17 train first half",
+  "protocol_warning": "Training data include the first half of MOT17 train; evaluate only on the second half (half-val).",
+  "input_size": [
+    800,
+    1440
+  ],
+  "num_classes": 1,
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "settings": {
+    "main": {
+      "conf_thre": 0.1,
+      "nms_thre": 0.7
+    },
+    "loose": {
+      "conf_thre": 0.01,
+      "nms_thre": 0.95
+    }
+  },
+  "per_seq": {
+    "MOT17-02-FRCNN": {
+      "length": 600,
+      "n_main": 25934,
+      "n_loose": 126549,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.7178650498390198,
+      "max_pairwise_iou": 0.9499996900558472,
+      "frames_with_dup": 600,
+      "seconds": null,
+      "fps": null
+    },
+    "MOT17-04-FRCNN": {
+      "length": 1050,
+      "n_main": 49000,
+      "n_loose": 107091,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.3941148519515991,
+      "max_pairwise_iou": 0.9499991536140442,
+      "frames_with_dup": 1050,
+      "seconds": null,
+      "fps": null
+    },
+    "MOT17-05-FRCNN": {
+      "length": 837,
+      "n_main": 8690,
+      "n_loose": 47984,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.8079748749732971,
+      "max_pairwise_iou": 0.949982225894928,
+      "frames_with_dup": 837,
+      "seconds": null,
+      "fps": null
+    },
+    "MOT17-09-FRCNN": {
+      "length": 525,
+      "n_main": 6106,
+      "n_loose": 24404,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.7527313828468323,
+      "max_pairwise_iou": 0.9499785304069519,
+      "frames_with_dup": 524,
+      "seconds": null,
+      "fps": null
+    },
+    "MOT17-10-FRCNN": {
+      "length": 654,
+      "n_main": 16713,
+      "n_loose": 82030,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.7718992829322815,
+      "max_pairwise_iou": 0.95000159740448,
+      "frames_with_dup": 654,
+      "seconds": 223.9,
+      "fps": 2.92
+    },
+    "MOT17-11-FRCNN": {
+      "length": 900,
+      "n_main": 11240,
+      "n_loose": 42381,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.7329031229019165,
+      "max_pairwise_iou": 0.94999760389328,
+      "frames_with_dup": 900,
+      "seconds": 387.8,
+      "fps": 2.32
+    },
+    "MOT17-13-FRCNN": {
+      "length": 750,
+      "n_main": 13381,
+      "n_loose": 50700,
+      "conf_eq_one_pct": 0.0,
+      "mean_one_minus_conf": 0.6559836268424988,
+      "max_pairwise_iou": 0.9500004053115845,
+      "frames_with_dup": 731,
+      "seconds": 299.8,
+      "fps": 2.5
+    }
+  }
+}

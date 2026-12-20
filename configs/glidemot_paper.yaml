@@ -1,0 +1,33 @@
+# GlideMOT settings of the paper (IEEE Sensors Journal).
+# The gains were set on MOT17 half-val and used unchanged on all hosts and datasets.
+# Same values as glidemot.PAPER_* and experiments/_shared/ (checked by tests/test_config.py).
+#
+#   from glidemot.config import load_config
+#   from glidemot.gated_bytetrack import GatedByteTrack
+#   from glidemot.integration import update_frame
+#
+#   cfg = load_config()
+#   tracker = GatedByteTrack(frame_rate=30, **cfg.tracker_kwargs("bytetrack"))
+#   for main, loose, image in frames:
+#       tracks = update_frame(tracker, main, loose, image)
+#
+# update_frame uses fixed owned clusters and ioi overlap. See examples/quickstart.py.
+# enabled: false gives the host tracker (all gains 0), still with the host parameters below.
+
+enabled: true
+
+gains:
+  disp_gain: 6.4    # λ, signal ① candidate-cluster dispersion
+  ovl_gain: 1.0     # μ, signal ③ overlap with neighbouring detections
+  r_gain: 2.2       # k, signal ② IoU-gated detection confidence
+
+cluster_mode: owned # cluster definition of signal ① (glidemot.dispersion)
+proxy: ioi          # overlap measure of signal ③ (glidemot.baseline_proxies)
+
+# Host parameters used in the paper. Hosts not listed here (BoT-SORT, ...) keep their own defaults.
+host_kwargs:
+  bytetrack:
+    min_conf: 0.1
+    track_thresh: 0.45
+    match_thresh: 0.8
+    track_buffer: 25

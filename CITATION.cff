@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use GlideMOT, please cite the paper below."
+title: "GlideMOT"
+type: software
+authors:
+  - family-names: "Zhang"
+    given-names: "Jinpeng"
+    affiliation: "School of Computer and Data Science, Fujian University of Technology"
+  - family-names: "Kuang"
+    given-names: "Nanlin"
+    affiliation: "School of Computer and Data Science, Fujian University of Technology"
+  - family-names: "Liang"
+    given-names: "Quan"
+    affiliation: "School of Computer and Data Science, Fujian University of Technology"
+license: AGPL-3.0-only
+repository-code: "https://github.com/Turan-da/GlideMOT"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24920316"
+    description: "Zenodo archive of the released result files"
+keywords:
+  - multi-object tracking
+  - Kalman filter
+  - measurement noise
+  - jitter
+preferred-citation:
+  type: article
+  title: "GlideMOT: Selective Measurement-Noise Scaling for Steadier Kalman Outputs in Multi-Object Tracking"
+  authors:
+    - family-names: "Zhang"
+      given-names: "Jinpeng"
+    - family-names: "Kuang"
+      given-names: "Nanlin"
+    - family-names: "Liang"
+      given-names: "Quan"
+  journal: "IEEE Sensors Journal"
+  status: in-press
+  doi: "10.1109/JSEN.2026.3761929"
+  # year, volume, issue, start/end page: fill in after publication

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Datasets, detector weights, tracker outputs and result files are not part of the repository (see README).
+# Keep detection metadata, checksums and reference scores in the repository.
+# Leading "/" = repository root only.
+/detections/*/*.npz
+/attachments/glidemot-*.zip
+/datasets/
+/weights/
+/runs/
+/results/
+/data/gt_halfval*/
+*.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
