@@ -1,14 +1,61 @@
 # GlideMOT
 
-**Steadier boxes for ByteTrack, BoT-SORT and OC-SORT.** GlideMOT adjusts the Kalman filter's measurement noise on each match. It uses the spread of nearby candidates, detection confidence and overlap with neighboring boxes. No tracker training is required.
+**Steadier bounding boxes for ByteTrack, BoT-SORT and OC-SORT.** GlideMOT adjusts how much the Kalman filter trusts each detection. It needs one detector pass and no tracker training.
 
-[Paper and citation](#citation) · [Quick start](#quick-start) · [Your detections](#use-your-own-detections) · [Reproduce the paper](docs/REPRODUCING.md) · [Results on Zenodo](https://doi.org/10.5281/zenodo.24920316)
+Jinpeng Zhang · Nanlin Kuang · Quan Liang · *IEEE Sensors Journal*, Early Access, 2026
 
-![Two parcels cross. The same detections drive ByteTrack, ByteTrack with an EMA, and ByteTrack with GlideMOT. The plot follows horizontal error for A.](docs/comparison.gif)
+[Paper](https://doi.org/10.1109/JSEN.2026.3761929) · [Results](#results) · [Method](#how-it-works) · [Quick start](#quick-start) · [Reproduction](#reproduction) · [Zenodo](https://doi.org/10.5281/zenodo.24920316) · [Citation](#citation)
 
-**Watch parcel A.** The outline shows the track. The chart shows its horizontal center minus the true center in pixels. Negative values put the estimate to the left of A. These 77 synthetic frames play at reduced speed. The three rows share a clock and the same main detections.
+![A pedestrian moves from the lower right to the upper left. The orange ByteTrack and green GlideMOT boxes follow the same person. The chart compares their one-second motion errors.](docs/mot20_crossing.webp)
 
-[Static view](docs/comparison.png) · [Generate the coordinates](examples/trace.py) · [How the filter works](docs/REPRODUCING.md#overview)
+**Crossing the crowd (8 s).** Both boxes follow the same pedestrian toward the upper left. Mean residual jitter fell **21.7%**, from 1.713 px with ByteTrack (orange) to 1.341 px with GlideMOT (green).
+
+![The person in a brown coat changes direction in a crowd. The green curve stays below the orange curve throughout the 12-second clip, starting after the first full second.](docs/mot20_crowd.webp)
+
+**Changing direction (12 s).** The pedestrian in the brown coat veers left, then right. Mean jitter fell **13.4%**, from 1.777 to 1.538 px, and was lower in every one-second window.
+
+These two **MOT20-05** examples were selected for sustained improvement and play at 25 fps. The dots on the circular plots show frame-to-frame motion error. In both clips, the green curve stays below the orange curve for every complete one-second window.
+
+[Recompute both clips](docs/MOT20_EXAMPLES.md#recompute-the-plots) · [MOT17 occlusion](docs/MOT17_ATTRIBUTION.md) · [Synthetic example](docs/SYNTHETIC.md) · [Footage and license](docs/MOT20_EXAMPLES.md#credits)
+
+## Results
+
+Across six tracker and dataset combinations, mean residual jitter (RJ) fell by **6.69% to 10.02%**. We evaluated the second half of all four MOT20 and seven MOT17 training sequences. Each comparison uses the same YOLOX-X detections and tracker settings.
+
+| Dataset | Tracker | RJ (px) before → after | Drop | ΔHOTA |
+| --- | --- | ---: | ---: | ---: |
+| MOT20 | ByteTrack | 1.234 → **1.110** | 10.00% | −0.34 |
+| MOT20 | BoT-SORT | 1.274 → **1.159** | 8.99% | +0.42 |
+| MOT20 | OC-SORT | 1.197 → **1.077** | 10.02% | −0.06 |
+| MOT17 | ByteTrack | 2.714 → **2.509** | 7.55% | −0.21 |
+| MOT17 | BoT-SORT | 2.821 → **2.628** | 6.85% | −0.19 |
+| MOT17 | OC-SORT | 2.631 → **2.455** | 6.69% | +0.30 |
+
+RJ measures how much the box center's displacement differs from the annotated displacement between consecutive frames with the same identity match. Percentages use unrounded values. **Steadier boxes do not always improve tracking accuracy:** HOTA fell in four of the six comparisons. [Full scores and tracker settings](docs/REPRODUCING.md#main-results)
+
+### Comparison at matched jitter
+
+GlideMOT added less lag than two output smoothers tuned to match its jitter reduction. Δlag measures how many extra frames the trajectory trails the annotated motion compared with unmodified ByteTrack. It does not measure processing time.
+
+| Method | MOT20 drop | MOT20 Δlag | MOT17 drop | MOT17 Δlag |
+| --- | ---: | ---: | ---: | ---: |
+| EMA | 10.01% | +0.279 | 7.54% | +0.279 |
+| One Euro | 10.02% | +0.219 | 7.53% | +0.270 |
+| **GlideMOT** | 10.00% | **+0.024** | 7.55% | **+0.076** |
+
+## How it works
+
+GlideMOT changes only the Kalman update. It sets measurement noise to `R = r × R₀` for each match, with `r ≥ 1`. The larger the factor, the more the filter relies on the motion prediction rather than the detection.
+
+[![Figure 2. The host tracker is shown above the blue branch. Candidate dispersion, gated confidence and neighbor overlap set the measurement noise used by the Kalman update.](docs/pipeline.png)](docs/pipeline.png)
+
+*Figure 2 from the [paper](https://ieeexplore.ieee.org/document/11844435), © 2026 IEEE. [MOT17 thumbnails](docs/MOT20_EXAMPLES.md#credits): [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The blue branch uses two sets of boxes from one detector pass. Final detections alone cannot recover the loose candidates.*
+
+- **Candidate dispersion:** the detector's alternative boxes disagree about the target location.
+- **Gated confidence:** a low score matters more when the detection overlaps the predicted box.
+- **Neighbor overlap:** another detection covers part of the target.
+
+The same [gains](configs/glidemot_paper.yaml) apply to all three trackers. Association rules stay unchanged, but different box updates can affect later matches, especially when a camera turn makes motion prediction unreliable. [Worked example](docs/REPRODUCING.md#overview)
 
 ## Quick start
 
@@ -20,8 +67,6 @@ python examples/quickstart.py
 ```
 
 Expect track IDs `[1, 2]` on each of the first two frames and `[]` on the empty third frame. The package includes the [paper configuration](configs/glidemot_paper.yaml). To run the paper experiments or edit that file in place, use the [editable installation](docs/REPRODUCING.md#installation).
-
-To reproduce the animation data, run `python examples/trace.py`. It prints CSV rows for both objects. The EMA uses a new-measurement weight of 0.767 on the host output. This weight was chosen on MOT17. The synthetic scene illustrates the interface and has its own error trace.
 
 ## Use your own detections
 
@@ -47,40 +92,32 @@ print(tracks)
 | Main detections | `N x 6` pixel boxes with scores and class IDs, `[x1, y1, x2, y2, score, class_id]` | `np.empty((0, 6))` |
 | Loose candidates | `M x 5` with the same first five columns, or `M x 6` including class | `np.empty((0, 5))` |
 
-Use the same class and coordinate system in both pools. The [detector example](glidemot/yolox_detector.py) derives both from one forward pass with different suppression thresholds. Final boxes alone cannot recover candidate dispersion. Pass an empty pool only when no candidates survived. Missing input (`None`) raises an error.
+Use one class and the same pixel coordinates in both pools. The [YOLOX example](glidemot/yolox_detector.py) uses two suppression thresholds on one forward pass. It returns **five columns** for each pool. For its pedestrian detections, append class ID `0` to the main pool with `main = np.column_stack((main5, np.zeros(len(main5))))`. The loose pool can stay at five columns.
+
+Final boxes alone cannot recover candidate dispersion. Pass an empty pool only when no candidates survived. Missing input (`None`) raises an error.
 
 **The YAML supplies gains.** The [frame helper](glidemot/integration.py) computes the paper's `owned` dispersion and `ioi` overlap in detection row order and refreshes both on every call. Calling only `tracker.update()` skips this step. Bare tracker constructors default to zero gains for host comparisons.
 
 Each nonempty output row contains `[x1, y1, x2, y2, track_id, score, class_id, detection_index]`. Check `len(tracks)` before indexing columns. The paper uses [BoT-SORT with ECC and actual video frames](experiments/main_botsort.py) and [OC-SORT with Kalman posterior output](experiments/main_ocsort.py). Those settings differ from the respective class defaults.
 
-## Results
+## Reproduction
 
-On **MOT17 half-val with ByteTrack**, the three smoothing methods reduced residual jitter by about 7.5%. GlideMOT added 0.076 frames of trajectory lag. Lag measures alignment in time, independently of compute time.
+- **Rescore existing tracks:** use the [Zenodo results](docs/REPRODUCING.md#released-results) and the original benchmark labels. No detector is needed.
+- **Run trackers:** the paper's [detection archives](docs/REPRODUCING.md#detections) are not yet released. [Export your own predictions](docs/REPRODUCING.md#detection-export-only-toolsexport_detections_py) before following the [paper commands](docs/REPRODUCING.md#reproducing-the-paper).
+- **Check the installation:** the [quick start](#quick-start) and [unit tests](docs/REPRODUCING.md#tests) use no benchmark data. See the [experiment index](experiments/README.md) for other trackers.
 
-| Output | Jitter reduction | Added lag (frames) | HOTA |
-| --- | ---: | ---: | ---: |
-| ByteTrack | Reference | 0 | 67.11 |
-| + EMA | 7.54% | 0.279 | 66.84 |
-| + One Euro | 7.53% | 0.270 | 66.94 |
-| **+ GlideMOT** | **7.55%** | **0.076** | 66.90 |
-
-These are benchmark results from Table III. Camera turns and unreliable detections can make the motion prediction less useful. Inspect association accuracy alongside smoothness. The [full comparison](docs/REPRODUCING.md#main-results) reports both gains and losses across hosts.
-
-To run the [MOT17 example](docs/REPRODUCING.md#quick-start), use the MOT17 training set and the [MOT17 detection archive](docs/REPRODUCING.md#detections) (11.14 MB). Detection archives are not included in this repository; redistribution permission for the benchmark-specific files is still being checked. The quick start and [tests](docs/REPRODUCING.md#tests) work without them.
-
-See the [experiment index](experiments/README.md) for other trackers, [paper commands](docs/REPRODUCING.md#reproducing-the-paper) to regenerate results and [archived tracks](docs/REPRODUCING.md#released-results) to rescore existing runs.
+[![Tests](https://github.com/Turan-da/GlideMOT/actions/workflows/tests.yml/badge.svg)](https://github.com/Turan-da/GlideMOT/actions/workflows/tests.yml)
 
 ## Citation
 
-Jinpeng Zhang, Nanlin Kuang and Quan Liang. **GlideMOT: Selective Measurement-Noise Scaling for Steadier Kalman Outputs in Multi-Object Tracking.** *IEEE Sensors Journal*, Early Access, 2026. DOI `10.1109/JSEN.2026.3761929` · [CITATION.cff](CITATION.cff)
-
-If you find this work useful, please consider giving this repository a star.
+Jinpeng Zhang, Nanlin Kuang and Quan Liang. **GlideMOT: Selective Measurement-Noise Scaling for Steadier Kalman Outputs in Multi-Object Tracking.** *IEEE Sensors Journal*, Early Access, 2026. DOI [10.1109/JSEN.2026.3761929](https://doi.org/10.1109/JSEN.2026.3761929) · [CITATION.cff](CITATION.cff)
 
 ```bibtex
 @article{zhang_glidemot,
   title   = {{GlideMOT}: Selective Measurement-Noise Scaling for Steadier Kalman Outputs in Multi-Object Tracking},
   author  = {Zhang, Jinpeng and Kuang, Nanlin and Liang, Quan},
   journal = {IEEE Sensors Journal},
+  year    = {2026},
   doi     = {10.1109/JSEN.2026.3761929},
   note    = {Early Access}
 }
@@ -91,8 +128,8 @@ If you find this work useful, please consider giving this repository a star.
 GlideMOT is released under the GNU Affero General Public License v3.0 (see
 [LICENSE](LICENSE)). The adapters build on BoxMOT 16.0.8. See the
 [third-party notices](NOTICE) for the tracker and evaluation code.
-The code license covers software. See [Detections](docs/REPRODUCING.md#detections)
-for the provenance of the cached predictions and the separate benchmark inputs.
+The software license does not cover the paper figure or benchmark footage.
+The [MOT20 clips](docs/MOT20_EXAMPLES.md#credits) and the [MOT17 example](docs/MOT17_ATTRIBUTION.md#credits) are separately licensed under CC BY-NC-SA 3.0. See [Detections](docs/REPRODUCING.md#detections) for the provenance of the cached predictions.
 
 ## Acknowledgements
 

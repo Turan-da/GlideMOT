@@ -1,15 +1,16 @@
 # GlideMOT experiments
 
 To try the tracker without datasets, start with the [three-frame example](../README.md#quick-start).
-For the example below, extract [the MOT17 predictions](../docs/REPRODUCING.md#detections) into `detections/` and [prepare the MOT17 ground truth](../docs/REPRODUCING.md#half-val-ground-truth). Run the commands from the repository root.
+To rescore the [MOT20 walks](../docs/MOT20_EXAMPLES.md#recompute-the-plots) or [MOT17 occlusion](../docs/MOT17_ATTRIBUTION.md#recompute-the-plots), use archived tracks and the original annotations. No detector is needed.
+
+For a new tracking run, [export MOT17 predictions](../docs/REPRODUCING.md#detection-export-only-toolsexport_detections_py) and [prepare the half-val ground truth](../docs/REPRODUCING.md#half-val-ground-truth). The paper's [detection archives](../docs/REPRODUCING.md#detections) are not yet released. Run the commands from the repository root.
 
 ```bash
 python -m experiments --help
-python -m experiments check --dataset mot17
 python -m experiments mot17 --seqs MOT17-02-FRCNN --only base,tri1 --tag subset
 ```
 
-`check` verifies one benchmark without running a tracker. Set `GLIDEMOT_DET_ROOT` to use an external directory. Omit `--dataset` only when all three archives are extracted.
+Set `GLIDEMOT_DET_ROOT` to use an external directory. `python -m experiments check --dataset mot17` verifies exact copies of the paper's cached predictions, not fresh exports.
 
 Choose `mot17`, `mot20` or `dancetrack` for ByteTrack. For the other hosts, use `botsort` or `ocsort` followed by `--dataset mot17` or `--dataset mot20`. Append `--help` to inspect a driver without starting a run. Each benchmark command calls the original script and writes to the same location.
 

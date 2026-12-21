@@ -14,7 +14,7 @@ paired reports, see [Extended results](#extended-results).
 
 | Material | Where to find it | What to run |
 | --- | --- | --- |
-| Rerun a tracker | [One detection archive per benchmark](#detections) and [reference scores](../expected/) | Check the predictions and prepare the matching [benchmark data](#datasets). |
+| Rerun a tracker | [Reference scores](../expected/) are included. The [detection archives](#detections) are **not yet released**. | [Export predictions](#detection-export-only-toolsexport_detections_py) on the matching [benchmark data](#datasets). |
 | Table II on MOT17 and MOT20 | Six track archives on [Zenodo](https://doi.org/10.5281/zenodo.24920316) | Run TrackEval on the extracted tracks or regenerate tracks with the [paper commands](#reproducing-the-paper). |
 | ByteTrack on MOT17 | Five variants, seven sequences each | Compare RJ and Lag in `stability.json`. TrackEval summaries for `base` and `tri1` are in `expected/`. The archive also covers `no_disp`, `no_nsa` and `no_crowd`. |
 | DanceTrack, Section VI | The Zenodo archive includes RJ and TrackEval scores for `base`, `tri1` and `pakf`. It omits their tracks. | Run [main_bytetrack_dancetrack.py](../experiments/main_bytetrack_dancetrack.py) on all 25 validation sequences. |
@@ -135,10 +135,11 @@ source checkout of BoxMOT or TrackEval instead of the pip packages.
 
 ### Detections
 
-Choose the archive for the benchmark you want to run. Each ZIP contains
-one folder of YOLOX-X predictions with both main boxes and loose candidates.
-The archives await public release. The three-frame example and tests need
-no archives. Sizes below are compressed, in decimal MB.
+The original detection archives are **not yet released**. You can already
+[rescore the archived tracks](#released-results) or [export fresh detections](#detection-export-only-toolsexport_detections_py).
+The three-frame example and tests need neither. The inventory below describes
+the paper inputs: one folder of YOLOX-X predictions per ZIP, with both main
+boxes and loose candidates. Sizes are compressed, in decimal MB.
 
 | Detection archive | Sequences and frames |
 | --- | --- |
@@ -152,7 +153,7 @@ Both sets of boxes come from YOLOX-X. Obtain images and annotations from the
 [benchmark providers](#datasets) and follow their terms. The software license
 does not grant permission to redistribute benchmark data.
 
-For MOT17, place `glidemot-mot17.zip` in `attachments/` and run these
+If you have the original MOT17 archive, place `glidemot-mot17.zip` in `attachments/` and run these
 commands from the repository root. Extract once into a fresh location to
 avoid overwriting existing predictions.
 
@@ -238,8 +239,10 @@ directly.
 
 ## Quick start
 
-Reproduce the ByteTrack rows of Table II on MOT17 half-val from the cached
-detections. This needs the MOT17 dataset and the half-val ground truth (see Data preparation).
+To check real examples **without detector predictions**, rescore the [MOT20 walks](MOT20_EXAMPLES.md#recompute-the-plots) or the [MOT17 occlusion](MOT17_ATTRIBUTION.md#recompute-the-plots)
+using the released tracks and original labels. To rerun ByteTrack for Table II
+on MOT17 half-val, first prepare [detections](#detections), the MOT17 dataset
+and the half-val ground truth.
 
 ```bash
 python tools/make_halfval_gt.py                                                    # once
@@ -318,10 +321,10 @@ in `results/runs/`; a new run writes the same name under `runs/`.
 | Paper | Script and options | Result folder(s) |
 |---|---|---|
 | Table II, ByteTrack | `main_bytetrack_mot17.py`, `main_bytetrack_mot20.py` | `main_bytetrack_mot17_owned/`, `main_bytetrack_mot20_owned/` |
-| Table II, BoT-SORT | `main_botsort.py --dataset mot17` / `mot20` | `main_botsort_mot17/`, `main_botsort_mot20/` |
-| Table II, OC-SORT | `main_ocsort.py --dataset mot17` / `mot20` | `main_ocsort_mot17_owned/`, `main_ocsort_mot20_owned/` |
+| Table II, BoT-SORT (including Lag) | `main_botsort.py --dataset mot17` / `mot20` | `main_botsort_mot17/`, `main_botsort_mot20/` |
+| Table II, OC-SORT (including Lag) | `main_ocsort.py --dataset mot17` / `mot20` | `main_ocsort_mot17_owned/`, `main_ocsort_mot20_owned/` |
 | Table II, uncertainty | `eval_uncertainty.py` | `eval_uncertainty/` |
-| Lag, all tables | `eval_lag.py --dataset mot17` / `mot20` | `eval_lag_mot17_owned.json`, `eval_lag_mot20_owned.json` |
+| Lag, ByteTrack and selected controls | `eval_lag.py --dataset mot17` / `mot20` | `eval_lag_mot17_owned.json`, `eval_lag_mot20_owned.json` |
 | Table III, transplanted rules and smoothers | `control_rules_smoothers.py --dataset mot17` / `mot20` | `control_rules_smoothers_mot17/`, `_mot20/` |
 | Table III (a), One Euro row | `control_oneeuro_beta.py --dataset mot17` / `mot20` | `control_oneeuro_beta_mot17/`, `_mot20/`; `control_oneeuro_beta_mot17_owned.json`, `control_oneeuro_beta_mot20_owned.json` |
 | Table III (b), residual-based R | `control_residual_r.py --dataset mot17` / `mot20` | `control_residual_r_mot17/`, `_mot20/` |
@@ -442,7 +445,7 @@ scores are 65.44 and 65.43. On MOT20 they are 72.85 and 72.89.
 Download `GlideMOT_results.zip` from [Zenodo](https://doi.org/10.5281/zenodo.24920316)
 and extract it into `results/` at the repository root. The `.npz` files under
 `runs/control_learned_r/models/` store the learned-noise control parameters
-for Table S1. To rerun a tracker, use the separate [detection archives](#detections).
+for Table S1. Rerunning a tracker requires separate [detector predictions](#detections).
 
 For archived runs, look under `results/runs/<tag>/`. Coverage varies by variant
 as shown in [What can I download?](#what-can-i-download).
